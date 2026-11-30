@@ -1,0 +1,286 @@
+/* ==========================================================
+   MINE2MILL - Hoja de estilos personalizada (style.css)
+   Identidad propia: rojo, negro y blanco, con fuente Arial.
+   Bootstrap lo uso como base (grilla y componentes) y encima
+   le pongo mi propio estilo para que no se vea "plantilla".
+   ========================================================== */
+
+/* ---------- Variables (mis colores y medidas) ---------- */
+:root{
+  --rojo:#e01f26;        /* rojo principal de la marca */
+  --rojo-fuerte:#ff4d43; /* rojo brillante para acentos */
+  --rojo-osc:#b3161b;    /* rojo oscuro para el hover */
+  --negro:#161616;       /* casi negro, cabecera y bandas */
+  --negro-2:#0f0f0f;     /* negro del pie de pagina */
+  --gris:#e3e3e5;        /* gris para bordes */
+  --gris-txt:#3a3a3a;    /* color del texto */
+  --fondo:#f6f6f7;       /* fondo gris muy claro */
+  --blanco:#ffffff;
+  --sombra:0 10px 30px rgba(0,0,0,.15);  /* sombra que reuso */
+  --radio:16px;          /* esquinas redondeadas */
+}
+
+/* ---------- Base y tipografia ---------- */
+html{ scroll-behavior:smooth; }   /* baja suavecito al dar clic en el menu */
+body{
+  font-family:Arial, Helvetica, sans-serif;  /* uso Arial, sin fuentes de internet */
+  line-height:1.7;
+  color:var(--gris-txt);
+  background-color:var(--fondo);
+}
+h1,h2,h3,h4,h5{ font-family:Arial, Helvetica, sans-serif; font-weight:800; color:var(--negro); }
+h1{ font-size:clamp(2rem, 5vw, 3.4rem); line-height:1.1; }  /* el titulo crece segun la pantalla */
+h2{ font-size:clamp(1.6rem, 3.5vw, 2.4rem); }
+p{ text-align:justify; }
+a{ color:var(--rojo); text-decoration:none; transition:color .3s; }
+a:hover{ color:var(--rojo-osc); }
+::selection{ background:var(--rojo); color:#fff; }   /* color al seleccionar texto */
+
+/* ---------- Barra de navegacion (encima de la de Bootstrap) ---------- */
+.navbar-m2m{
+  background:var(--negro);
+  border-bottom:3px solid var(--rojo);
+  box-shadow:var(--sombra);
+  position:sticky; top:0; z-index:1030;   /* queda fija arriba al bajar */
+}
+.navbar-m2m .navbar-brand{ color:var(--blanco); font-weight:800; font-size:1.4rem; }
+.navbar-m2m .navbar-brand span{ color:var(--rojo-fuerte); }
+.navbar-m2m .nav-link{
+  color:rgba(255,255,255,.85); font-weight:600; position:relative; padding:.5rem 1rem;
+  transition:color .3s;
+}
+/* subrayado animado que crece al pasar el mouse */
+.navbar-m2m .nav-link::after{
+  content:""; position:absolute; left:50%; bottom:2px; width:0; height:2px;
+  background:var(--rojo-fuerte); transition:width .35s, left .35s;
+}
+.navbar-m2m .nav-link:hover, .navbar-m2m .nav-link.active{ color:var(--blanco); }
+.navbar-m2m .nav-link:hover::after, .navbar-m2m .nav-link.active::after{ width:70%; left:15%; }
+.navbar-m2m .navbar-toggler{ border-color:var(--rojo); }
+.navbar-m2m .navbar-toggler-icon{ filter:invert(1); }  /* el icono del menu movil en blanco */
+
+/* ---------- Botones propios ---------- */
+.btn-m2m{
+  background:var(--rojo); color:#fff; border:2px solid var(--rojo); border-radius:50px;
+  padding:.7rem 1.8rem; font-weight:700;
+  box-shadow:0 6px 16px rgba(224,31,38,.35);
+  transition:transform .3s, background .3s, box-shadow .3s;
+}
+.btn-m2m:hover{
+  background:var(--rojo-osc); color:#fff;
+  transform:translateY(-4px) scale(1.04);   /* sube y crece un poco */
+  box-shadow:0 12px 24px rgba(224,31,38,.45);
+}
+.btn-m2m-outline{
+  background:transparent; color:#fff; border:2px solid #fff; border-radius:50px;
+  padding:.7rem 1.8rem; font-weight:700; transition:all .3s;
+}
+.btn-m2m-outline:hover{ background:#fff; color:var(--negro); transform:translateY(-4px); }
+
+/* ---------- Hero / banner ---------- */
+.hero{
+  position:relative; min-height:80vh; display:flex; align-items:center;
+  /* foto de la mina de fondo con una capa oscura encima para leer el texto */
+  background:linear-gradient(120deg, rgba(15,15,15,.92) 30%, rgba(15,15,15,.45)),
+             url("../img/hero-1.jpg") center/cover no-repeat;
+  color:#fff; overflow:hidden;
+}
+.hero h1{ color:#fff; }
+.hero h1 em{ color:var(--rojo-fuerte); font-style:normal; }
+.hero .lead{ color:#e9e9e9; max-width:560px; }
+/* circulo decorativo que flota (animacion) */
+.hero::before{
+  content:""; position:absolute; right:-120px; top:-120px; width:420px; height:420px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,77,67,.28), transparent 70%);
+  animation:flotar 7s ease-in-out infinite;
+}
+.hero .contenido{ position:relative; z-index:2; animation:aparecer 1.1s ease both; }
+.etiqueta{
+  display:inline-block; padding:.3rem 1rem; border:1px solid var(--rojo-fuerte);
+  color:var(--rojo-fuerte); border-radius:50px; font-size:.8rem; letter-spacing:2px;
+  text-transform:uppercase; margin-bottom:1rem;
+}
+
+/* ---------- Animaciones con @keyframes ---------- */
+/* 1) aparecer: el elemento entra desde abajo */
+@keyframes aparecer{ from{ opacity:0; transform:translateY(40px);} to{ opacity:1; transform:translateY(0);} }
+/* 2) flotar: sube y baja en bucle */
+@keyframes flotar{ 0%,100%{ transform:translateY(0) scale(1);} 50%{ transform:translateY(30px) scale(1.08);} }
+/* 3) pulso: un anillo que se expande */
+@keyframes pulso{ 0%{ box-shadow:0 0 0 0 rgba(224,31,38,.6);} 70%{ box-shadow:0 0 0 18px rgba(224,31,38,0);} 100%{ box-shadow:0 0 0 0 rgba(224,31,38,0);} }
+/* 4) girar: rota en bucle */
+@keyframes girar{ from{ transform:rotate(0);} to{ transform:rotate(360deg);} }
+.pulso{ animation:pulso 2s infinite; }
+
+/* ---------- Secciones ---------- */
+section{ padding:5rem 0; }
+.seccion-clara{ background:var(--blanco); }
+.seccion-oscura{ background:var(--negro); color:#fff; }
+.seccion-oscura h2, .seccion-oscura h3{ color:#fff; }
+.titulo-seccion{ text-align:center; margin-bottom:3rem; }
+.titulo-seccion h2::after{
+  content:""; display:block; width:80px; height:4px; margin:.8rem auto 0;
+  background:linear-gradient(90deg, var(--rojo), var(--rojo-fuerte)); border-radius:4px;
+}
+.titulo-seccion p{ text-align:center; color:#6a6a6a; max-width:620px; margin:1rem auto 0; }
+
+/* ---------- Carrusel (encima del de Bootstrap) ---------- */
+.carousel-m2m{ border-radius:var(--radio); overflow:hidden; border:6px solid #fff; box-shadow:var(--sombra); }
+.carousel-m2m img{ height:440px; object-fit:cover; filter:saturate(1.05); }  /* filtro a la foto */
+.carousel-m2m .carousel-caption{
+  background:rgba(15,15,15,.65); border-radius:12px; padding:.8rem 1.2rem; bottom:1.5rem;
+}
+.carousel-m2m .carousel-caption h3{ color:#fff; font-size:1.5rem; margin:0; }
+
+/* ---------- Tarjetas propias ---------- */
+.card-m2m{
+  border:none; border-top:4px solid var(--rojo); border-radius:var(--radio); overflow:hidden;
+  background:#fff; box-shadow:0 6px 18px rgba(0,0,0,.1);
+  transition:transform .4s, box-shadow .4s; height:100%;
+}
+.card-m2m:hover{ transform:translateY(-10px); box-shadow:0 18px 38px rgba(0,0,0,.22); }
+.card-m2m .img-wrap{ overflow:hidden; position:relative; }
+.card-m2m img{ height:200px; object-fit:cover; width:100%; transition:transform .6s, filter .6s; filter:grayscale(.25); }
+.card-m2m:hover img{ transform:scale(1.1) rotate(1deg); filter:grayscale(0) saturate(1.1); } /* zoom + quita gris */
+.card-m2m .card-title{ font-weight:800; color:var(--negro); }
+.card-m2m .precio{ font-size:1.2rem; font-weight:700; color:var(--rojo); }
+.badge-m2m{
+  position:absolute; top:12px; left:12px; background:var(--rojo); color:#fff;
+  padding:.25rem .8rem; border-radius:50px; font-size:.75rem; font-weight:700;
+}
+
+/* ---------- Iconos (bordes + sombras) ---------- */
+.icono-caja{
+  width:72px; height:72px; display:inline-flex; align-items:center; justify-content:center;
+  font-size:2rem; border-radius:50%; background:#fff; color:var(--rojo);
+  border:3px dashed var(--rojo); box-shadow:0 8px 18px rgba(0,0,0,.12);
+  transition:transform .5s, background .3s; margin-bottom:1rem;
+}
+.beneficio:hover .icono-caja{ transform:rotate(360deg) scale(1.1); background:#fff3f2; }
+
+/* ---------- Imagenes con efectos ---------- */
+.img-marco{
+  border:8px solid #fff; border-radius:var(--radio); box-shadow:var(--sombra);
+  transform:rotate(-2deg); opacity:.95;
+  transition:transform .4s, filter .4s, opacity .4s;
+}
+.img-marco:hover{ transform:rotate(0) scale(1.03); filter:brightness(1.08) contrast(1.05); opacity:1; }
+
+/* ---------- Estadisticas (numeros que cuentan con JS) ---------- */
+.stat{ text-align:center; }
+.stat .numero{ font-size:3rem; font-weight:800; color:var(--rojo-fuerte); }
+
+/* ---------- Listas ---------- */
+.lista-check{ list-style:none; padding-left:0; }
+.lista-check li{ padding:.35rem 0 .35rem 2rem; position:relative; }
+.lista-check li::before{ content:"\2714"; position:absolute; left:0; color:var(--rojo); font-weight:700; }
+ol.pasos li{ margin-bottom:.6rem; }
+ol.pasos li::marker{ color:var(--rojo); font-weight:700; }
+
+/* ---------- Formularios ---------- */
+.form-m2m .form-control, .form-m2m .form-select{
+  border:2px solid var(--gris); border-radius:12px; padding:.75rem 1rem; background:#fff;
+  transition:border-color .3s, box-shadow .3s, transform .3s;
+}
+.form-m2m .form-control:focus, .form-m2m .form-select:focus{
+  border-color:var(--rojo); box-shadow:0 0 0 4px rgba(224,31,38,.18); transform:translateY(-2px);
+}
+.form-m2m label{ font-weight:600; margin-bottom:.3rem; }
+.caja-form{ background:#fff; padding:2.2rem; border-radius:var(--radio); box-shadow:var(--sombra); border-top:6px solid var(--rojo); }
+
+/* ---------- Tabla ---------- */
+.tabla-m2m{ border-radius:var(--radio); overflow:hidden; box-shadow:var(--sombra); background:#fff; }
+.tabla-m2m thead{ background:var(--negro); color:#fff; }
+.tabla-m2m tbody tr{ transition:background .3s, transform .3s; }
+.tabla-m2m tbody tr:hover{ background:#fdeceb; transform:scale(1.01); }
+
+/* ---------- Mapa y video ---------- */
+.mapa, .video-wrap{ border:6px solid #fff; border-radius:var(--radio); box-shadow:var(--sombra); overflow:hidden; }
+.mapa iframe{ width:100%; height:360px; border:0; filter:grayscale(.3); transition:filter .5s; }
+.mapa:hover iframe{ filter:none; }
+.video-wrap video{ width:100%; display:block; background:#000; }
+
+/* ---------- Alertas propias ---------- */
+.alert-m2m{
+  border:none; border-left:6px solid var(--rojo); background:#fff3f2; color:var(--negro);
+  border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+/* ---------- Filtro del catalogo (botones) ---------- */
+.btn-filtro{
+  border:2px solid var(--negro); background:transparent; color:var(--negro); border-radius:50px;
+  padding:.4rem 1.3rem; margin:.2rem; font-weight:600; transition:all .3s;
+}
+.btn-filtro:hover, .btn-filtro.activo{ background:var(--rojo); border-color:var(--rojo); color:#fff; transform:translateY(-3px); }
+.item-servicio{ transition:opacity .4s, transform .4s; }
+.item-servicio.oculto{ display:none; }
+
+/* ---------- Preguntas frecuentes (se abren con jQuery) ---------- */
+.faq-item{ background:#fff; border:1px solid var(--gris); border-radius:12px; margin-bottom:1rem; overflow:hidden; }
+.faq-pregunta{ padding:1rem 1.2rem; font-weight:700; color:var(--negro); cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+.faq-pregunta i{ color:var(--rojo); transition:transform .3s; }
+.faq-item.abierto .faq-pregunta i{ transform:rotate(180deg); }
+.faq-respuesta{ display:none; padding:0 1.2rem 1.2rem; color:#555; }
+
+/* ---------- Cabecera de paginas internas ---------- */
+.page-header{
+  padding:5rem 0 4rem;
+  background:linear-gradient(rgba(15,15,15,.82), rgba(15,15,15,.82)), url("../img/hero-2.jpg") center/cover;
+  color:#fff; text-align:center;
+}
+.page-header h1{ color:#fff; animation:aparecer .9s ease both; }
+.page-header p{ text-align:center; color:#e9e9e9; }
+.breadcrumb-m2m{ justify-content:center; background:none; margin-top:1rem; }
+.breadcrumb-m2m a{ color:var(--rojo-fuerte); }
+.breadcrumb-m2m .breadcrumb-item.active{ color:#fff; }
+
+/* ---------- Pie de pagina ---------- */
+footer{ background:var(--negro-2); color:#cfcfcf; padding:3.5rem 0 1.5rem; border-top:4px solid var(--rojo); }
+footer h5{ color:var(--rojo-fuerte); font-size:1.1rem; }
+footer a{ color:#cfcfcf; }
+footer a:hover{ color:var(--rojo-fuerte); }
+footer ul{ list-style:none; padding:0; }
+footer ul li{ margin-bottom:.4rem; }
+.redes a{
+  display:inline-flex; width:42px; height:42px; align-items:center; justify-content:center;
+  border:1px solid var(--rojo); border-radius:50%; margin-right:.4rem; transition:all .3s;
+}
+.redes a:hover{ background:var(--rojo); color:#fff; transform:translateY(-4px) rotate(10deg); }
+.copy{ border-top:1px solid rgba(255,255,255,.12); margin-top:2rem; padding-top:1.2rem; font-size:.85rem; text-align:center; }
+.copy p{ text-align:center; margin:0; }
+
+/* ---------- Boton "volver arriba" (position fixed) ---------- */
+#btnArriba{
+  position:fixed; right:24px; bottom:90px; width:50px; height:50px; border:none; border-radius:50%;
+  background:var(--rojo); color:#fff; font-size:1.3rem; box-shadow:var(--sombra);
+  opacity:0; visibility:hidden; transition:opacity .4s, transform .3s; z-index:1040;
+}
+#btnArriba.visible{ opacity:1; visibility:visible; }
+#btnArriba:hover{ transform:translateY(-5px); }
+
+/* ---------- Boton flotante de WhatsApp (position fixed) ---------- */
+.flotante-wa{
+  position:fixed; right:24px; bottom:24px; width:56px; height:56px; border-radius:50%;
+  background:#25d366; color:#fff; font-size:1.8rem; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 6px 16px rgba(0,0,0,.3); z-index:1040; transition:transform .3s;
+}
+.flotante-wa:hover{ transform:scale(1.1); color:#fff; }
+
+/* ---------- Revelado al hacer scroll (con JS) ---------- */
+.reveal{ opacity:0; transform:translateY(40px); transition:opacity .8s, transform .8s; }
+.reveal.visible{ opacity:1; transform:none; }
+
+/* ---------- Responsive (se adapta a tablet y celular) ---------- */
+@media (max-width:991.98px){
+  section{ padding:3.5rem 0; }
+  .carousel-m2m img{ height:320px; }
+  .hero{ min-height:70vh; text-align:center; }
+  .hero .lead{ margin-inline:auto; }
+}
+@media (max-width:575.98px){
+  .carousel-m2m img{ height:240px; }
+  .carousel-m2m .carousel-caption h3{ font-size:1.1rem; }
+  .caja-form{ padding:1.4rem; }
+  p{ text-align:left; }
+}

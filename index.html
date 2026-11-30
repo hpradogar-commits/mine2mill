@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mine2Mill: consultoria de optimizacion mina-planta. Integramos voladura, transporte y procesamiento.">
+  <title>Inicio | Mine2Mill</title>
+  <!-- Bootstrap y sus iconos (por CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Mi hoja de estilos propia (encima de Bootstrap) -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============ CABECERA / MENU (navbar de Bootstrap con mi estilo) ============ -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-m2m">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">Mine<span>2</span>Mill</a>
+        <!-- boton del menu para celular -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="productos.html">Servicios</a></li>
+            <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+            <li class="nav-item ms-lg-3"><a class="btn btn-m2m btn-sm" href="contacto.html">Cotiza</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ BANNER / HERO ============ -->
+    <section class="hero" id="banner">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-7 contenido">
+            <span class="etiqueta">Consultoria minera &middot; Peru</span>
+            <h1>Del tajo a la planta, <em>un solo flujo de valor</em></h1>
+            <p class="lead">Integramos la voladura, el transporte y el procesamiento con la metodologia Mine to Mill para que cada tonelada rinda mas.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a href="productos.html" class="btn btn-m2m pulso">Ver servicios</a>
+              <a href="nosotros.html" class="btn btn-m2m-outline">Conocenos</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CARRUSEL (componente de Bootstrap) ============ -->
+    <section id="carrusel">
+      <div class="container">
+        <div class="titulo-seccion reveal">
+          <h2>Nuestra operacion integrada</h2>
+          <p>Un recorrido por cada etapa, desde la mina hasta la planta.</p>
+        </div>
+        <div id="carruselInicio" class="carousel slide carousel-m2m reveal" data-bs-ride="carousel">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carruselInicio" data-bs-slide-to="0" class="active" aria-label="Diapositiva 1"></button>
+            <button type="button" data-bs-target="#carruselInicio" data-bs-slide-to="1" aria-label="Diapositiva 2"></button>
+            <button type="button" data-bs-target="#carruselInicio" data-bs-slide-to="2" aria-label="Diapositiva 3"></button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="img/hero-1.jpg" class="d-block w-100" alt="Mina a tajo abierto">
+              <div class="carousel-caption"><h3>Planificacion de la mina</h3></div>
+            </div>
+            <div class="carousel-item">
+              <img src="img/hero-2.jpg" class="d-block w-100" alt="Operacion minera vista aerea">
+              <div class="carousel-caption"><h3>Transporte y acarreo eficiente</h3></div>
+            </div>
+            <div class="carousel-item">
+              <img src="img/hero-3.jpg" class="d-block w-100" alt="Integracion de procesos mineros">
+              <div class="carousel-caption"><h3>Integracion con la planta</h3></div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carruselInicio" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Anterior</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carruselInicio" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Siguiente</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BENEFICIOS (grilla + tarjetas con iconos) ============ -->
+    <section class="seccion-clara" id="beneficios">
+      <div class="container">
+        <div class="titulo-seccion reveal"><h2>¿Por que elegirnos?</h2></div>
+        <div class="row g-4 text-center">
+          <article class="col-md-6 col-lg-3 beneficio reveal">
+            <div class="icono-caja"><i class="bi bi-search"></i></div>
+            <h3 class="h5">Diagnostico integral</h3>
+            <p>Medimos toda la cadena mina-planta y hallamos los cuellos de botella.</p>
+          </article>
+          <article class="col-md-6 col-lg-3 beneficio reveal">
+            <div class="icono-caja"><i class="bi bi-graph-up-arrow"></i></div>
+            <h3 class="h5">Mas throughput</h3>
+            <p>Aumentamos el tonelaje de molienda sin subir los costos.</p>
+          </article>
+          <article class="col-md-6 col-lg-3 beneficio reveal">
+            <div class="icono-caja"><i class="bi bi-lightning-charge"></i></div>
+            <h3 class="h5">Menos energia</h3>
+            <p>Reducimos el consumo por tonelada cuidando la fragmentacion.</p>
+          </article>
+          <article class="col-md-6 col-lg-3 beneficio reveal">
+            <div class="icono-caja"><i class="bi bi-cpu"></i></div>
+            <h3 class="h5">Datos en tiempo real</h3>
+            <p>Conectamos la mina y la planta con tableros de control.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICIOS DESTACADOS (tarjetas Bootstrap) ============ -->
+    <section id="destacados">
+      <div class="container">
+        <div class="titulo-seccion reveal">
+          <h2>Servicios destacados</h2>
+          <p>Las soluciones que mas valor generan en una operacion.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="card card-m2m">
+              <div class="img-wrap"><img src="img/control.jpg" class="card-img-top" alt="Sala de control"><span class="badge-m2m">Mas solicitado</span></div>
+              <div class="card-body">
+                <h3 class="card-title h5">Diagnostico Mine to Mill</h3>
+                <p class="card-text">Evaluamos el flujo completo y proponemos mejoras priorizadas.</p>
+                <a href="productos.html" class="btn btn-m2m btn-sm">Ver mas</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="card card-m2m">
+              <div class="img-wrap"><img src="img/historia.jpg" class="card-img-top" alt="Voladura y fragmentacion"><span class="badge-m2m">Clave</span></div>
+              <div class="card-body">
+                <h3 class="card-title h5">Optimizacion de voladura</h3>
+                <p class="card-text">Disenamos la malla para lograr la fragmentacion ideal.</p>
+                <a href="productos.html" class="btn btn-m2m btn-sm">Ver mas</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="card card-m2m">
+              <div class="img-wrap"><img src="img/proceso.jpg" class="card-img-top" alt="Conminucion y molienda"><span class="badge-m2m">Nuevo</span></div>
+              <div class="card-body">
+                <h3 class="card-title h5">Conminucion y molienda</h3>
+                <p class="card-text">Mas tonelaje procesado cuidando el consumo de energia.</p>
+                <a href="productos.html" class="btn btn-m2m btn-sm">Ver mas</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-5"><a href="productos.html" class="btn btn-m2m">Ver todos los servicios</a></div>
+      </div>
+    </section>
+
+    <!-- ============ ESTADISTICAS (numeros que cuentan con JS) ============ -->
+    <section class="seccion-oscura">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-6 col-md-3 stat"><div class="numero" data-contar="15">0</div><p>Anios de experiencia</p></div>
+          <div class="col-6 col-md-3 stat"><div class="numero" data-contar="30">0</div><p>Operaciones optimizadas</p></div>
+          <div class="col-6 col-md-3 stat"><div class="numero" data-contar="12">0</div><p>% mas de throughput</p></div>
+          <div class="col-6 col-md-3 stat"><div class="numero" data-contar="8">0</div><p>% menos de energia</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMO TRABAJAMOS (lista ordenada) ============ -->
+    <section class="seccion-clara">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 reveal">
+            <h2>Como trabajamos</h2>
+            <ol class="pasos mt-3">
+              <li>Medimos la linea base de la operacion.</li>
+              <li>Integramos los datos de geologia y proceso.</li>
+              <li>Ajustamos la voladura y la molienda.</li>
+              <li>Implementamos tableros de control.</li>
+              <li>Hacemos seguimiento y mejora continua.</li>
+            </ol>
+            <div class="alert alert-m2m mt-4" role="alert">
+              <strong>Dato:</strong> una mejor fragmentacion en la voladura reduce el consumo de energia en la molienda.
+            </div>
+          </div>
+          <div class="col-lg-6 reveal text-center">
+            <img src="img/nosotros.jpg" class="img-fluid img-marco" alt="Operacion minera integrada">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIE DE PAGINA ============ -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h5>Mine2Mill</h5>
+          <p>Consultoria que integra la mina y la planta para que tu operacion rinda mas. Proyecto academico con marca ficticia.</p>
+          <div class="redes">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <h5>Navegacion</h5>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="productos.html">Servicios</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h5>Contacto</h5>
+          <ul>
+            <li><i class="bi bi-geo-alt"></i> Av. La Mineria 1450, Surco, Lima</li>
+            <li><i class="bi bi-telephone"></i> 988 804 701</li>
+            <li><i class="bi bi-envelope"></i> contacto@mine2mill.pe</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copy"><p>&copy; <span class="anio">2026</span> Mine2Mill. Todos los derechos reservados.</p></div>
+    </div>
+  </footer>
+
+  <!-- botones flotantes -->
+  <button id="btnArriba" aria-label="Volver arriba"><i class="bi bi-arrow-up"></i></button>
+  <a class="flotante-wa" href="https://wa.me/51988804701" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+
+  <!-- Scripts: primero jQuery, luego Bootstrap, al final mi main.js -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
